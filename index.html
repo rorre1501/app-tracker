@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Opt-In GPS Tracker</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+  <header class="topbar">
+    <h1>Opt-In GPS Tracker</h1>
+    <div class="topbar-actions">
+      <button id="theme-toggle" type="button">Toggle Theme</button>
+      <button id="open-sync" type="button">Cross-Device Sync</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="mode-switch" role="tablist">
+        <button id="mode-sender" class="active" type="button">Share My Location</button>
+        <button id="mode-viewer" type="button">Track Device</button>
+      </div>
+
+      <label class="field">
+        <span>Session Room ID</span>
+        <input id="room-id" type="text" value="my-personal-room" />
+      </label>
+
+      <label class="field">
+  	<span>Device Name (Imong Device)</span>
+ 	 <input id="device-name" type="text" value="My-Phone-1" placeholder="e.g., Main-Phone, Backup-Phone" />
+      </label>
+
+      <div id="sender-controls" class="controls">
+        <button id="start-gps" type="button">Start Sharing GPS</button>
+        <button id="stop-gps" type="button" disabled>Stop Sharing</button>
+      </div>
+
+      <div id="viewer-controls" class="controls hidden">
+        <button id="start-demo" type="button">Start Live Demo</button>
+        <button id="use-my-gps" type="button">Use My Real GPS</button>
+        <button id="clear-trail" type="button">Clear Trail</button>
+      </div>
+
+      <div class="telemetry">
+        <div><strong>Status:</strong> <span id="status-text">Idle</span></div>
+	<div><strong>Location:</strong> <span id="location-text">Naghuwat sa GPS...</span></div>
+        <div><strong>Coords:</strong> <span id="coords-text">--</span></div>
+        <div><strong>Accuracy:</strong> <span id="accuracy-text">--</span></div>
+        <div><strong>Battery:</strong> <span id="battery-text">--</span></div>
+      </div>
+    </section>
+
+    <section class="map-column">
+      <div class="layer-bar">
+        <button data-layer="street" class="layer-btn active" type="button">Street</button>
+        <button data-layer="dark" class="layer-btn" type="button">Dark Grid</button>
+        <button data-layer="satellite" class="layer-btn" type="button">Satellite</button>
+      </div>
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <dialog id="sync-modal">
+    <form method="dialog" class="modal-card">
+      <h2>Cross-Device Sync (Firebase RTDB)</h2>
+      <label class="field">
+        <span>Database Base URL (no trailing slash)</span>
+        <input
+          id="firebase-url"
+          type="url"
+          placeholder="https://your-project-default-rtdb.firebaseio.com"
+        />
+      </label>
+      <div class="modal-actions">
+        <button id="save-sync" type="submit">Save</button>
+        <button id="close-sync" value="cancel" type="reset">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
